@@ -1,0 +1,19 @@
+.app{
+  display:flex; flex-direction:column;
+  height:100vh;   /* fallback */
+  height:100svh;  /* fallback */
+  height:100dvh;  /* dynamic viewport - shrinks when address bar / keyboard appears */
+  height:calc(var(--app-h, 100dvh));
+}
+#messages{ flex:1 1 auto; overflow-y:auto; }
+.composer{
+  flex:0 0 auto; /* NOT position:fixed */
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+}function syncViewport(){
+  const vv = window.visualViewport;
+  if(vv){
+    document.documentElement.style.setProperty('--app-h', vv.height + 'px');
+  }
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+window.visualViewport.addEventListener('resize', syncViewport);<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
